@@ -19,28 +19,28 @@ import { runBot } from './vendor/makefun-bot.ts';
 import type { Batch, BotState, OrderInput } from './vendor/makefun-bot.ts';
 
 // ---- entry gate ---------------------------------------------------------
-const DEPTH_FLOOR_SOL = 45; // real reserve a mint must hold to be considered
+const DEPTH_FLOOR_SOL = 50; // real reserve a mint must hold to be considered
 const CLIMB_SPAN = 300; // slots for the main trailing climb reading
-const CLIMB_MIN = 1.32; // price now must be this multiple of the old price
+const CLIMB_MIN = 1.3; // price now must be this multiple of the old price
 const BURST_SPAN = 120; // shorter span for a sharper, fresher push
 const BURST_MIN = 1.16;
 const FLOW_SPAN = 300; // slots of trade flow kept per mint
-const BUY_SHARE_MIN = 0.53; // buys must dominate recent SOL flow
-const BUYERS_MIN = 11; // distinct buyers inside the flow span
+const BUY_SHARE_MIN = 0.52; // buys must dominate recent SOL flow
+const BUYERS_MIN = 12; // distinct buyers inside the flow span
 
 // ---- ticket sizing ------------------------------------------------------
 const CAP_USE = 0.95; // fraction of the 1%-of-reserve per-reply cap
-const TICKET_MAX_SOL = 0.75;
+const TICKET_MAX_SOL = 0.6;
 const TICKET_MIN = 50_000_000n; // 0.05 SOL, safely over the round-trip bar
 const CASH_SHARE_MAX = 0.3; // one ticket never takes more of the free cash
 
 // ---- exits --------------------------------------------------------------
-const TAKE_PROFIT = 0.28;
-const STOP_LOSS = -0.11;
-const TRAIL_ARM_AT = 0.28; // trailing stop wakes up at this gain
-const TRAIL_GIVEBACK = 0.14; // and fires after surrendering this of peak
-const HOLD_LIMIT_SLOTS = 900;
-const COOLDOWN_SLOTS = 500; // rest a mint after we leave it
+const TAKE_PROFIT = 0.25;
+const STOP_LOSS = -0.15;
+const TRAIL_ARM_AT = 0.25; // trailing stop wakes up at this gain
+const TRAIL_GIVEBACK = 0.15; // and fires after surrendering this of peak
+const HOLD_LIMIT_SLOTS = 1000;
+const COOLDOWN_SLOTS = 600; // rest a mint after we leave it
 const ENTRIES_PER_MINT_MAX = 3;
 const BUY_SLIPPAGE_BPS = 800;
 const SELL_SLIPPAGE_BPS = 1500;
